@@ -53,8 +53,8 @@ class UploadAPI:
         1. PUTs image bytes to upload_url
         2. Polls GET /upload/status/{post_id} until status=active
         """
-        from ...services.upload.upload_service import UploadRequest
-        from ...models.post import MediaType
+        from ..services.upload.upload_service import UploadRequest
+        from ..models.post import MediaType
 
         req = UploadRequest(
             user_id=user_id,

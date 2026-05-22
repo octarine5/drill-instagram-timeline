@@ -1,0 +1,31 @@
+# VCS / editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Python build / cache
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.venv
+venv
+*.egg-info
+build
+dist
+
+# Tests + docs + planning artifacts (not needed in image)
+tests
+capacity
+DESIGN_EVALUATION.md
+IMPLEMENTATION_PLAN.md
+TRACES.md
+DEPLOY.md
+SKIP_DEPLOY.md
+README.md
+
+# k8s manifests are applied separately, not baked into the image
+k8s

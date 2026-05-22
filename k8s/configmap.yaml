@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: instagram-timeline-config
+  labels:
+    app.kubernetes.io/name: instagram-timeline
+data:
+  # Binding — kept identical to the Dockerfile defaults so behavior
+  # matches local docker run and in-cluster.
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  LOG_LEVEL: "INFO"
+
+  # Aspirational coordinates for the production backends called out in
+  # IMPLEMENTATION_PLAN.md (Cassandra/DynamoDB, PostgreSQL, Redis, Kafka,
+  # S3). The app currently uses in-memory implementations and does NOT
+  # read these. Wired through for when src/services/* learns to talk to
+  # real clients.
+  REDIS_HOST: "redis.default.svc.cluster.local"
+  REDIS_PORT: "6379"
+  CASSANDRA_HOST: "cassandra.default.svc.cluster.local"
+  CASSANDRA_PORT: "9042"
+  POSTGRES_HOST: "postgres.default.svc.cluster.local"
+  POSTGRES_PORT: "5432"
+  KAFKA_BOOTSTRAP: "kafka.default.svc.cluster.local:9092"
+  S3_ENDPOINT: ""
